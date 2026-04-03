@@ -1,0 +1,116 @@
+.fees-page {
+  padding: var(--page-padding);
+  background: var(--page-bg);
+  min-height: calc(100vh - 80px);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.fees-header {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.fees-header h1 {
+  font-size: var(--page-title-size);
+  color: var(--school-primary);
+  margin: 0 0 12px 0;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.fees-header h1:hover {
+  color: var(--school-primary-dark);
+}
+
+.fees-header p {
+  color: var(--school-text-muted);
+  font-size: 15px;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+.fees-header p:hover {
+  color: var(--school-primary);
+}
+
+.fees-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.fees-section {
+  margin-bottom: 40px;
+}
+
+.section-title {
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: default;
+  transition: color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.section-title:hover {
+  transform: translateX(6px);
+  background: var(--hover-bg);
+}
+
+.section-title h2 {
+  margin: 0;
+  color: var(--school-text);
+  font-size: 20px;
+  font-weight: 700;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.fees-section .section-title:hover h2 {
+  color: var(--school-primary);
+}
+
+.section-title::before {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 30px;
+  background: linear-gradient(135deg, var(--school-primary), var(--school-accent));
+  border-radius: 2px;
+  transition: width 0.2s ease, box-shadow 0.2s ease;
+}
+
+.section-title:hover::before {
+  width: 6px;
+  box-shadow: 0 0 12px rgba(201, 162, 39, 0.5);
+}
+
+/* Hover effects for interactive elements */
+.fees-page button:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .fees-page {
+    padding: 30px 15px;
+  }
+
+  .fees-header h1 {
+    font-size: 24px;
+  }
+
+  .fees-header p {
+    font-size: 14px;
+  }
+
+  .fees-section {
+    margin-bottom: 30px;
+  }
+
+  .section-title h2 {
+    font-size: 18px;
+  }
+}

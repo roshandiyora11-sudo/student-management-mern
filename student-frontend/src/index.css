@@ -1,0 +1,152 @@
+@import './theme.css';
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', 'Georgia', 'Cambria', -apple-system, BlinkMacSystemFont,
+    'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--page-bg);
+  color: var(--school-text);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* Page wrapper - shared across all pages */
+.page-wrapper {
+  min-height: calc(100vh - 2rem);
+  padding: var(--page-padding);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-size: var(--page-title-size);
+  font-weight: 700;
+  color: var(--school-primary);
+  margin: 0 0 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.page-title:hover {
+  color: var(--school-primary-dark);
+}
+
+.page-subtitle {
+  color: var(--school-text-muted);
+  font-size: 1rem;
+  margin: 0 0 1.5rem;
+  transition: color 0.2s ease;
+}
+
+.page-subtitle:hover {
+  color: var(--school-primary);
+}
+
+.school-card {
+  background: var(--school-bg-card);
+  color: var(--school-text);
+  border-radius: var(--card-radius);
+  padding: 1.5rem;
+  box-shadow: var(--school-shadow);
+  border: var(--section-border-deep);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.school-card:hover {
+  box-shadow: var(--school-shadow-hover);
+  border-color: var(--hover-border);
+  background: var(--hover-bg-card);
+}
+
+/* Section separation - deeper color to separate portions */
+.page-section {
+  background: var(--section-bg);
+  color: var(--school-text);
+  border-radius: var(--section-radius);
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+  border-left: var(--section-accent-strip);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.page-section:hover {
+  background: rgba(51, 65, 85, 0.55);
+}
+
+.section-divider {
+  height: 2px;
+  background: var(--school-divider);
+  margin: 1.5rem 0;
+}
+
+/* Global table styles - dark theme */
+table {
+  color: var(--school-text);
+}
+
+table thead th {
+  background: var(--table-header-bg);
+  color: var(--school-text);
+  border-color: var(--table-border);
+}
+
+table tbody td {
+  background: var(--table-row-bg);
+  color: var(--school-text);
+  border-color: var(--table-border);
+}
+
+table tbody tr:nth-child(even) td {
+  background: var(--table-row-alt);
+}
+
+table tbody tr:hover td {
+  background: var(--table-row-hover);
+}
+
+.school-section-header {
+  background: linear-gradient(135deg, var(--school-primary) 0%, var(--school-primary-light) 100%);
+  color: white;
+  padding: 1rem 1.25rem;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+}
+
+/* Global hover effects for dark theme */
+button {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+  color: var(--school-text);
+}
+
+a {
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  color: var(--school-primary);
+}
+
+a:hover {
+  color: var(--school-accent);
+}
+
+/* Dark theme inputs */
+input, select, textarea {
+  background: var(--school-bg) !important;
+  color: var(--school-text) !important;
+  border-color: var(--school-border) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--school-text-light) !important;
+}

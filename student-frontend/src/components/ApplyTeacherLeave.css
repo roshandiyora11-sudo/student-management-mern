@@ -1,0 +1,120 @@
+
+.apply-leave-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 25px;
+  background: var(--school-bg-card);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgb(255, 249, 249);
+}
+
+
+.apply-leave-container h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+
+.apply-leave-desc {
+  text-align: center;
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 20px;
+}
+
+
+.apply-leave-form {
+  width: 100%;
+}
+
+
+.apply-leave-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.apply-leave-group label {
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #444;
+}
+
+
+.apply-leave-input,
+.apply-leave-textarea {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+
+.apply-leave-input:focus,
+.apply-leave-textarea:focus {
+  border-color: #4CAF50;
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+}
+
+
+.apply-leave-textarea {
+  resize: none;
+}
+
+
+.apply-leave-btn {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #4CAF50;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+
+.apply-leave-btn:hover {
+  background: #45a049;
+}
+
+
+.apply-leave-btn:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+
+.apply-leave-message {
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  text-align: center;
+}
+
+
+.apply-leave-message.success {
+  background: #e6f7e6;
+  color: #2e7d32;
+  border: 1px solid #c8e6c9;
+}
+
+
+.apply-leave-message.error {
+  background: #fdecea;
+  color: #c62828;
+  border: 1px solid #f5c6cb;
+}
+
+
+@media (max-width: 600px) {
+  .apply-leave-container {
+    margin: 20px;
+    padding: 20px;
+  }
+}

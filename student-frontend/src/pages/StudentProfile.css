@@ -1,0 +1,415 @@
+/* Student Profile Container */
+.student-profile-container {
+  padding: var(--page-padding);
+  background: var(--page-bg);
+  min-height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Profile Header */
+.profile-header {
+  background: var(--school-bg-card);
+  color: var(--school-text);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 40px;
+  margin-bottom: 30px;
+  box-shadow: var(--school-shadow);
+  border: 1px solid var(--school-border);
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  position: relative;
+  z-index: 1;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.profile-header:hover {
+  border-color: var(--hover-border);
+  box-shadow: var(--school-shadow-hover);
+  background: var(--hover-bg-card);
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, var(--school-primary), var(--school-primary-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+}
+
+.avatar-icon {
+  font-size: 3rem;
+  color: white;
+}
+
+.profile-info h1 {
+  margin: 0 0 8px 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--school-text);
+}
+
+.profile-title {
+  margin: 0 0 4px 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--school-primary);
+}
+
+.profile-subtitle {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--school-text-muted);
+}
+
+/* Profile Content */
+.profile-content {
+  position: relative;
+  z-index: 1;
+}
+
+.profile-section {
+  background: var(--school-bg-card);
+  color: var(--school-text);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 30px;
+  box-shadow: var(--school-shadow);
+  border: 1px solid var(--school-border);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.profile-section:hover {
+  border-color: var(--hover-border);
+  box-shadow: var(--school-shadow-hover);
+  background: var(--hover-bg-card);
+}
+
+.profile-section h2 {
+  margin: 0 0 25px 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--school-text);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--school-border);
+}
+
+.section-icon {
+  color: var(--school-primary);
+  font-size: 1.2rem;
+}
+
+/* Info Grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.info-card {
+  background: var(--section-bg);
+  color: var(--school-text);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.3s ease;
+  border: 1px solid var(--school-border);
+}
+
+.info-card:hover {
+  background: var(--hover-bg-card);
+  transform: translateY(-2px);
+  box-shadow: var(--school-shadow-hover);
+  border-color: var(--hover-border);
+}
+
+.info-card.full-width {
+  grid-column: 1 / -1;
+}
+
+.info-icon {
+  font-size: 1.5rem;
+  color: var(--school-primary);
+  background: var(--icon-bg);
+  padding: 12px;
+  border-radius: 12px;
+  /*min-width: 48px;*/
+  text-align: center;
+}
+
+.info-content {
+  flex: 1;
+}
+
+.info-content label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--school-text-muted);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-content span {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--school-text);
+}
+
+/* Subjects Grid */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.subject-card {
+  background: var(--section-bg);
+  color: var(--school-text);
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid var(--school-border);
+  transition: all 0.3s ease;
+}
+
+.subject-card:hover {
+  background: var(--hover-bg-card);
+  transform: translateY(-2px);
+  box-shadow: var(--school-shadow-hover);
+  border-color: var(--hover-border);
+}
+
+.subject-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.subject-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--school-text);
+}
+
+.mark-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+  min-width: 60px;
+}
+
+.mark-badge.excellent {
+  background: rgba(52, 211, 153, 0.2);
+  color: var(--school-success);
+  border: 1px solid var(--school-success);
+}
+
+.mark-badge.good {
+  background: rgba(59, 130, 246, 0.2);
+  color: var(--school-info);
+  border: 1px solid var(--school-info);
+}
+
+.mark-badge.average {
+  background: rgba(251, 191, 36, 0.2);
+  color: var(--school-warning);
+  border: 1px solid var(--school-warning);
+}
+
+.mark-badge.poor {
+  background: rgba(248, 113, 113, 0.2);
+  color: var(--school-error);
+  border: 1px solid var(--school-error);
+}
+
+/* Progress Bar */
+.subject-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--school-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s ease;
+}
+
+.progress-fill.excellent {
+  background: linear-gradient(90deg, #10b981, #059669);
+}
+
+.progress-fill.good {
+  background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+}
+
+.progress-fill.average {
+  background: linear-gradient(90deg, #f59e0b, #d97706);
+}
+
+.progress-fill.poor {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+.progress-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--school-text-muted);
+  min-width: 60px;
+  text-align: right;
+}
+
+/* Loading and Error States */
+.loading-message,
+.error-message {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--school-bg-card);
+  color: var(--school-text);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  box-shadow: var(--school-shadow);
+  border: 1px solid var(--school-border);
+  margin: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.loading-message {
+  color: var(--school-text-muted);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.error-message {
+  color: var(--school-error);
+  background: rgba(248, 113, 113, 0.15);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .student-profile-container {
+    padding: 16px;
+  }
+  
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 20px;
+    gap: 20px;
+  }
+  
+  .profile-avatar {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .avatar-icon {
+    font-size: 2.5rem;
+  }
+  
+  .profile-info h1 {
+    font-size: 2rem;
+  }
+  
+  .profile-section {
+    padding: 20px;
+  }
+  
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .subjects-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .subject-card {
+    padding: 20px;
+  }
+  
+  .subject-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .subject-progress {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .progress-text {
+    text-align: left;
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-header {
+    padding: 20px 16px;
+  }
+  
+  .profile-avatar {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .avatar-icon {
+    font-size: 2rem;
+  }
+  
+  .profile-info h1 {
+    font-size: 1.8rem;
+  }
+  
+  .profile-section {
+    padding: 16px;
+  }
+  
+  .info-card {
+    padding: 20px;
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+  
+  .info-icon {
+    min-width: 40px;
+    padding: 10px;
+  }
+}
+

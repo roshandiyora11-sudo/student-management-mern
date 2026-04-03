@@ -1,0 +1,208 @@
+/* Students Container */
+.students-container {
+  padding: var(--page-padding);
+  background: var(--page-bg);
+  min-height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.students-container h1 {
+  color: var(--school-primary);
+  transition: color 0.2s ease;
+}
+
+.students-container h1:hover {
+  color: var(--school-primary-dark);
+}
+
+/* Student Table */
+.student-list-card {
+  background: var(--school-bg-card);
+  border-radius: var(--card-radius);
+  padding: 24px;
+  box-shadow: var(--school-shadow);
+  border: var(--section-border-deep);
+  margin-top: 30px;
+}
+
+.student-list-card h2 {
+  margin: 0 0 20px 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.table-container {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--table-border);
+}
+
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1200px;
+}
+
+.student-table th,
+.student-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--table-border);
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.student-table th {
+  background-color: var(--table-header-bg);
+  font-weight: 600;
+  color: var(--school-text);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.student-table td {
+  background: var(--table-row-bg);
+  color: var(--school-text);
+  font-size: 0.875rem;
+}
+
+.student-table tbody tr:nth-child(even) td {
+  background: var(--table-row-alt);
+}
+
+.student-table tbody tr:hover td {
+  background: var(--table-row-hover);
+}
+
+/* Enhanced table cell styles */
+.student-name {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.student-email {
+  color: var(--school-primary);
+  word-break: break-all;
+}
+
+.student-address {
+  max-width: 200px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.subjects-cell {
+  min-width: 200px;
+}
+
+.subjects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.subject-item {
+  background: rgba(30, 58, 95, 0.1);
+  color: var(--school-primary);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: inline-block;
+  margin-right: 4px;
+  margin-bottom: 2px;
+}
+
+.no-subjects {
+  color: #64748b;
+  font-style: italic;
+  font-size: 0.75rem;
+}
+
+/* Actions Column */
+.actions-cell {
+  min-width: 120px;
+}
+
+.edit-btn, .delete-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-right: 8px;
+  transition: all 0.2s ease;
+}
+
+.edit-btn {
+  background-color: var(--school-primary);
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: var(--school-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(30, 58, 95, 0.3);
+}
+
+.delete-btn {
+  background-color: #ef4444;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #dc2626;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+}
+
+.no-students {
+  text-align: center;
+  padding: 40px 20px;
+  color: #64748b;
+}
+
+.no-students p {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .students-container {
+    padding: 16px;
+  }
+  
+  .student-table {
+    min-width: 1000px;
+  }
+  
+  .student-table th,
+  .student-table td {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+  
+  .subject-item {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+  }
+  
+  .student-address {
+    max-width: 150px;
+  }
+  
+  .edit-btn, .delete-btn {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+    margin-right: 4px;
+  }
+}
+

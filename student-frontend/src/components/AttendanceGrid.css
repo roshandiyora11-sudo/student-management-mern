@@ -1,0 +1,374 @@
+.attendance-grid-container {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+}
+
+.attendance-grid-header {
+  margin-bottom: 20px;
+}
+
+.grid-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.grid-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 140px;
+}
+
+.grid-danger {
+  min-width: 180px;
+}
+
+.grid-danger-btn {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #ef4444;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.grid-danger-btn:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+.grid-danger-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.grid-filter-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--school-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.grid-select,
+.grid-input {
+  padding: 10px 12px;
+  border: 1px solid var(--school-border);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--school-bg);
+  color: var(--school-text);
+}
+
+.grid-select:focus,
+.grid-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+}
+
+.attendance-grid-message {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  background: #fef2f2;
+  color: #b91c1c;
+  border-left: 4px solid #dc2626;
+}
+
+.attendance-grid-hint,
+.attendance-grid-loading {
+  color: var(--school-text-muted);
+  padding: 24px;
+  text-align: center;
+  margin: 0;
+}
+
+.attendance-grid-wrap {
+  border: 1px solid var(--school-border);
+  border-radius: 12px;
+  background: var(--school-bg-card);
+  color: var(--school-text);
+  overflow: visible;
+  min-width: 0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.attendance-grid-wrap:hover {
+  border-color: var(--hover-border);
+  box-shadow: var(--school-shadow-hover);
+}
+
+.attendance-sheet-title {
+  margin: 0;
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--school-text);
+  background: var(--section-bg);
+  border-bottom: 1px solid var(--school-border);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.attendance-sheet-title:hover {
+  color: var(--school-primary);
+  background: var(--hover-bg);
+}
+
+.attendance-grid-scroll {
+  overflow-x: scroll;
+  overflow-y: visible;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.attendance-grid-scroll::-webkit-scrollbar {
+  height: 12px;
+}
+
+.attendance-grid-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.attendance-grid-scroll::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+
+.attendance-grid-scroll::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+.attendance-grid-scroll-inner {
+  display: inline-block;
+  padding-right: 32px;
+  min-width: 100%;
+}
+
+.attendance-grid-table {
+  width: max-content;
+  border-collapse: collapse;
+  min-width: 100%;
+  border-spacing: 0;
+}
+
+.attendance-grid-table th,
+.attendance-grid-table td {
+  border: 1px solid var(--table-border);
+  padding: 10px 12px;
+  text-align: center;
+  vertical-align: middle;
+  transition: background 0.2s ease;
+}
+
+.attendance-grid-table thead th {
+  background: var(--table-header-bg);
+  color: var(--school-text);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.attendance-grid-table thead th.col-student,
+.attendance-grid-table td.col-student {
+  text-align: left;
+  min-width: 160px;
+  width: 160px;
+  max-width: 160px;
+  position: sticky;
+  left: 0;
+  background: var(--table-row-bg);
+  z-index: 1;
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.2);
+}
+
+.attendance-grid-table thead th.col-student {
+  background: var(--table-header-bg);
+  z-index: 2;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.25);
+}
+
+.attendance-grid-table th.col-day {
+  min-width: 44px;
+  width: 44px;
+}
+
+.attendance-grid-table .day-date {
+  display: block;
+  font-size: 10px;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+.attendance-grid-table td.col-day {
+  min-width: 44px;
+  width: 44px;
+}
+
+.attendance-grid-table td.col-student.name {
+  font-weight: 500;
+  color: var(--school-text);
+}
+
+.attendance-grid-table tbody tr:nth-child(even) td {
+  background: var(--table-row-alt);
+}
+
+.attendance-grid-table tbody tr:nth-child(even) td.col-student {
+  background: var(--table-row-alt);
+}
+
+.attendance-grid-table tbody tr:hover td {
+  background: var(--table-row-hover);
+}
+
+.attendance-grid-table tbody tr:hover td.col-student {
+  background: var(--table-row-hover);
+}
+
+.attendance-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 2px solid var(--school-border);
+  background: var(--school-bg);
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--school-text);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.attendance-toggle-present {
+  background: var(--school-success);
+  border-color: var(--school-success);
+  color: var(--school-bg);
+}
+
+.attendance-toggle-absent {
+  background: var(--school-bg);
+  border-color: var(--school-border);
+}
+
+.attendance-toggle-default {
+  background: var(--school-bg);
+  border-color: var(--school-border);
+  opacity: 0.7;
+}
+
+.attendance-toggle:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.no-students {
+  text-align: center;
+  color: var(--school-text-muted);
+  padding: 32px !important;
+}
+
+.attendance-grid-legend {
+  padding: 16px 20px;
+  border-top: 1px solid var(--school-border);
+  background: var(--section-bg);
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--school-text-muted);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.attendance-grid-legend:hover {
+  background: var(--hover-bg-card);
+  color: var(--school-text);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-item .box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--school-border);
+  border-radius: 4px;
+  background: var(--school-bg);
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--school-text);
+}
+
+.legend-item .box.present {
+  background: var(--school-success);
+  border-color: var(--school-success);
+}
+
+.legend-item .box.absent {
+  background: var(--school-bg);
+  border-color: var(--school-border);
+}
+
+.legend-item .box.leave {
+  background: #facc15;
+  border-color: #facc15;
+}
+
+.leave-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.leave-cell .leave-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 2px solid #facc15;
+  background: #facc15;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--school-bg);
+}
+
+@media (max-width: 768px) {
+  .grid-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .grid-filter-group {
+    min-width: 0;
+  }
+
+  .attendance-grid-table th.col-day,
+  .attendance-grid-table td.col-day {
+    min-width: 42px;
+    padding: 8px 6px;
+  }
+
+  .attendance-toggle {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+}

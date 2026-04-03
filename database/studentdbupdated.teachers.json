@@ -1,0 +1,85 @@
+[{
+  "_id": {
+    "$oid": "69afe42a625403f5f9159beb"
+  },
+  "name": "Admin",
+  "email": "t@test.com",
+  "password": "$2b$10$pWZAiykkOMS.pJPEBKew3uLwmnLUL8k5BYF.SBcFwpSTVAgj0F9BW",
+  "role": "admin",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69afe42a625403f5f9159bed"
+  },
+  "name": "Test Teacher",
+  "email": "teacher@test.com",
+  "password": "$2b$10$aA7o1YXGIFuHPDgA2/b93OMsklPljgtNxnfxtFoW.4KkBnII5QKhW",
+  "role": "teacher",
+  "__v": 11,
+  "assignments": [
+    {
+      "course": "BCA",
+      "semester": "SEM-1",
+      "subjects": [
+        "C Programming Lab"
+      ]
+    },
+    {
+      "course": "BCA",
+      "semester": "SEM-2",
+      "subjects": [
+        "Data Structures"
+      ]
+    },
+    {
+      "course": "BCA",
+      "semester": "SEM-6",
+      "subjects": [
+        "Advanced Database Management System"
+      ]
+    }
+  ],
+  "updatedAt": {
+    "$date": "2026-03-10T12:26:08.545Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "69b00fbaf5e94cbb783fb7bd"
+  },
+  "name": "jay",
+  "email": "jay@test.com",
+  "password": "$2b$10$C6zTluqNw6FKZiU0z6rbM.1dSj6Tiam1Q9PQro/Sf.ITc5GChPB3a",
+  "role": "teacher",
+  "assignments": [
+    {
+      "course": "BCA",
+      "semester": "SEM-6",
+      "subjects": [
+        "Cloud Computing"
+      ]
+    },
+    {
+      "course": "BCA",
+      "semester": "SEM-1",
+      "subjects": [
+        "Data Structures"
+      ]
+    },
+    {
+      "course": "BCA",
+      "semester": "SEM-2",
+      "subjects": [
+        "Data Structures Lab"
+      ]
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-03-10T12:34:02.358Z"
+  },
+  "updatedAt": {
+    "$date": "2026-03-10T12:34:02.358Z"
+  },
+  "__v": 0
+}]

@@ -1,0 +1,855 @@
+.settings-page {
+  padding: var(--page-padding);
+  background: var(--page-bg);
+  min-height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.settings-header {
+  margin-bottom: 32px;
+}
+
+.settings-header h1 {
+  margin: 0 0 8px;
+  font-size: var(--page-title-size);
+  font-weight: 700;
+  color: var(--school-primary);
+  transition: color 0.2s ease;
+}
+
+.settings-header h1:hover {
+  color: var(--school-primary-dark);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--school-text-muted);
+  font-size: 16px;
+  transition: color 0.2s ease;
+}
+
+.settings-header .subtitle:hover {
+  color: var(--school-primary);
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  border-left: 4px solid;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert-success {
+  background: rgba(52, 211, 153, 0.15);
+  color: var(--school-success);
+  border-color: rgba(52, 211, 153, 0.5);
+}
+
+.alert-error {
+  background: rgba(248, 113, 113, 0.15);
+  color: var(--school-error);
+  border-color: rgba(248, 113, 113, 0.5);
+}
+
+.leave-status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.leave-status.pending {
+  background: rgba(251, 191, 36, 0.2);
+  color: var(--school-warning);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+}
+.leave-status.approved {
+  background: rgba(52, 211, 153, 0.2);
+  color: var(--school-success);
+  border: 1px solid rgba(52, 211, 153, 0.5);
+}
+.leave-status.rejected {
+  background: rgba(248, 113, 113, 0.2);
+  color: var(--school-error);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+}
+
+.leave-actions {
+  display: inline-flex;
+  gap: 8px;
+}
+.btn-approve,
+.btn-reject {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+.btn-approve {
+  background: var(--school-success);
+  color: #0f172a;
+  border: 1px solid rgba(52, 211, 153, 0.6);
+  transition: all 0.25s ease;
+}
+.btn-approve:hover:not(:disabled) {
+  background: #22c55e;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(52, 211, 153, 0.35);
+}
+.btn-reject {
+  background: var(--school-error);
+  color: white;
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  transition: all 0.25s ease;
+}
+.btn-reject:hover:not(:disabled) {
+  background: #ef4444;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(248, 113, 113, 0.35);
+}
+.btn-approve:disabled,
+.btn-reject:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Leave applications table: keep Actions column neat */
+/* Leave applications table layout */
+.fees-table {
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+.fees-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fees-table th,
+.fees-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--table-border);
+  background: var(--table-row-bg);
+  color: var(--school-text);
+  transition: background 0.2s ease;
+}
+
+.fees-table th {
+  background: var(--table-header-bg);
+  font-weight: 600;
+}
+
+.fees-table tbody tr:nth-child(even) td {
+  background: var(--table-row-alt);
+}
+
+.fees-table tbody tr:hover td {
+  background: var(--table-row-hover);
+}
+
+.fees-table th:last-child {
+  text-align: center;
+  padding-right: 24px; /* keep inside card padding */
+}
+
+.fees-table td:last-child {
+  text-align: center;
+  min-width: 140px; /* narrower so it fits inside card */
+  white-space: nowrap;
+}
+
+.fees-table th:nth-last-child(2),
+.fees-table td:nth-last-child(2) {
+  text-align: center;
+  white-space: nowrap;
+  min-width: 110px; /* Status column */
+}
+
+.leave-actions {
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-approve,
+.btn-reject {
+  line-height: 1;
+}
+
+.settings-container {
+  max-width: 1200px;
+}
+
+/* Profile Card (View Mode) */
+.profile-card {
+  background: var(--school-bg-card);
+  color: var(--school-text);
+  border-radius: var(--section-radius);
+  padding: 32px;
+  box-shadow: var(--school-shadow);
+  border: var(--section-border-deep);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--school-shadow-hover);
+  border-color: var(--hover-border);
+  background: var(--hover-bg-card);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+  padding: 20px 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--school-border);
+  border-left: 4px solid var(--school-accent);
+  background: var(--section-bg);
+  color: var(--school-text);
+  border-radius: 0 var(--card-radius) 0 0;
+  transition: border-color 0.2s ease, background 0.2s ease, border-left-color 0.2s ease;
+}
+
+.profile-header:hover {
+  border-bottom-color: var(--hover-border);
+  background: var(--hover-bg-card);
+  border-left-color: var(--school-primary);
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--school-primary), var(--school-primary-light));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 800;
+  box-shadow: 0 12px 28px rgba(102, 126, 234, 0.25);
+  flex-shrink: 0;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-info h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  color: var(--school-text);
+}
+
+.profile-info p {
+  margin: 0;
+  color: var(--school-text-muted);
+  font-size: 14px;
+}
+
+.profile-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.edit-button,
+.change-password-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.edit-button {
+  background: linear-gradient(135deg, var(--school-primary) 0%, var(--school-primary-dark) 100%);
+  color: white;
+  border: 1px solid rgba(123, 163, 212, 0.5);
+  box-shadow: 0 4px 12px rgba(123, 163, 212, 0.3);
+}
+
+.edit-button:hover {
+  background: linear-gradient(135deg, var(--school-primary-light) 0%, var(--school-primary) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(123, 163, 212, 0.45);
+  border-color: var(--school-accent);
+}
+
+.change-password-button {
+  background: var(--section-bg);
+  color: var(--school-text);
+  border: 1px solid var(--school-border);
+}
+
+.change-password-button:hover {
+  background: var(--hover-bg-card);
+  color: var(--school-primary);
+  border-color: var(--hover-border);
+  transform: translateY(-2px);
+  box-shadow: var(--school-shadow-hover);
+}
+
+.change-password-link {
+  background: transparent;
+  color: var(--school-text-muted);
+  border: 1px solid var(--school-border);
+}
+
+.change-password-link:hover {
+  background: var(--hover-bg-card);
+  color: var(--school-primary);
+  border-color: var(--school-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--school-shadow-hover);
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.profile-item {
+  padding: 16px;
+  background: var(--section-bg);
+  color: var(--school-text);
+  border-radius: 12px;
+  border: 1px solid var(--school-border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.profile-item:hover {
+  transform: translateY(-2px);
+  background: var(--hover-bg-card);
+  border-color: var(--hover-border);
+  box-shadow: var(--school-shadow-hover);
+}
+
+.profile-item label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: var(--school-text-muted);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.profile-item p {
+  margin: 0;
+  color: var(--school-text);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Inputs / selects inside profile-item (used in TeacherSettings filters) */
+.profile-item select,
+.profile-item input[type="date"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--school-border);
+  font-size: 14px;
+  background: var(--school-bg);
+  color: var(--school-text);
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.profile-item select:focus,
+.profile-item input[type="date"]:focus {
+  border-color: var(--school-primary);
+  box-shadow: 0 0 0 3px rgba(123, 163, 212, 0.25);
+  background: var(--hover-bg);
+}
+
+/* Edit Form */
+.edit-form {
+  background: var(--school-bg-card);
+  border-radius: var(--section-radius);
+  padding: 32px;
+  box-shadow: var(--school-shadow);
+  border: 1px solid var(--school-border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.edit-form:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--school-shadow-hover);
+  border-color: var(--school-accent);
+}
+
+.edit-header {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--school-border);
+}
+
+.edit-header h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--school-text);
+}
+
+.edit-header p {
+  margin: 0;
+  color: var(--school-text-muted);
+  font-size: 14px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-weight: 700;
+  color: var(--school-text-muted);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.form-group input {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--school-border);
+  font-size: 15px;
+  transition: all 0.25s ease;
+  background: var(--school-bg);
+  color: var(--school-text);
+}
+
+.form-group input:hover {
+  border-color: var(--school-primary);
+  background: var(--hover-bg);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--school-primary);
+  box-shadow: 0 0 0 3px rgba(123, 163, 212, 0.25);
+  background: var(--hover-bg);
+}
+
+.form-group input::placeholder {
+  color: var(--school-text-light);
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1px solid var(--school-border);
+}
+
+.btn-save,
+.btn-cancel,
+.change-password-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-save,
+.btn-cancel {
+  border: none;
+}
+
+.btn-save {
+  background: linear-gradient(135deg, var(--school-primary) 0%, var(--school-primary-dark) 100%);
+  color: white;
+  border: 1px solid rgba(123, 163, 212, 0.5);
+  box-shadow: 0 4px 12px rgba(123, 163, 212, 0.3);
+}
+
+.btn-save:hover {
+  background: linear-gradient(135deg, var(--school-primary-light) 0%, var(--school-primary) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(123, 163, 212, 0.45);
+  border-color: var(--school-accent);
+}
+
+.btn-cancel {
+  background: var(--school-bg-card);
+  color: var(--school-text);
+  border: 1px solid var(--school-border);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn-cancel:hover {
+  background: var(--hover-bg-card);
+  color: var(--school-text);
+  border-color: var(--school-border-light);
+  transform: translateY(-2px);
+  box-shadow: var(--school-shadow-hover);
+}
+
+.btn-cancel:focus-visible {
+  outline: none;
+  border-color: var(--school-text-muted);
+  box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.3);
+}
+
+.loading-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  font-size: 18px;
+  color: var(--school-text-muted);
+  font-weight: 600;
+}
+
+/* Change password dialog */
+.password-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.password-dialog {
+  background: var(--school-bg-card);
+  color: var(--school-text);
+  border-radius: 16px;
+  padding: 0;
+  max-width: 440px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--school-shadow-hover);
+  border: 1px solid var(--school-border);
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.password-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--school-border);
+}
+
+.password-dialog-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--school-text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.password-dialog-header h3 svg {
+  color: var(--school-primary);
+}
+
+.password-dialog-close {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  color: var(--school-text-muted);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.password-dialog-close:hover {
+  background: var(--hover-bg);
+  color: var(--school-primary);
+}
+
+.password-dialog-desc {
+  margin: 0;
+  padding: 16px 24px 0;
+  color: var(--school-text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.password-dialog-desc strong {
+  color: var(--school-info);
+}
+
+.password-dialog .btn-send-otp {
+  margin: 16px 24px 0;
+}
+
+.password-dialog-alert {
+  margin: 16px 24px 0;
+}
+
+.password-dialog-form {
+  padding: 20px 24px 24px;
+}
+
+.password-dialog-form .form-group {
+  margin-bottom: 18px;
+}
+
+.password-dialog-form .form-group:last-of-type {
+  margin-bottom: 0;
+}
+
+.password-dialog-form .form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--school-text-muted);
+  font-size: 13px;
+}
+
+.password-dialog-form .form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--school-border);
+  border-radius: 10px;
+  font-size: 15px;
+  background: var(--school-bg);
+  color: var(--school-text);
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+  box-sizing: border-box;
+}
+
+.password-dialog-form .form-group input:hover {
+  border-color: var(--school-primary);
+  background: var(--hover-bg);
+}
+
+.password-dialog-form .form-group input:focus {
+  outline: none;
+  border-color: var(--school-primary);
+  box-shadow: 0 0 0 3px rgba(123, 163, 212, 0.25);
+  background: var(--hover-bg);
+}
+
+.password-dialog-form .form-group input::placeholder {
+  color: var(--school-text-light);
+}
+
+.password-dialog-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--school-border);
+}
+
+.password-dialog-actions .btn-save,
+.password-dialog-actions .btn-cancel {
+  padding: 8px 14px;
+}
+
+.btn-send-otp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, var(--school-primary) 0%, var(--school-primary-dark) 100%);
+  color: white;
+  border: 1px solid rgba(123, 163, 212, 0.5);
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(123, 163, 212, 0.3);
+}
+
+.btn-send-otp:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--school-primary-light) 0%, var(--school-primary) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(123, 163, 212, 0.45);
+  border-color: var(--school-accent);
+}
+
+.btn-send-otp:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.otp-form {
+  max-width: 420px;
+}
+
+.otp-form .form-group {
+  margin-bottom: 18px;
+}
+
+.otp-form .form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--school-text-muted);
+  font-size: 13px;
+}
+
+.otp-form .form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--school-border);
+  border-radius: 10px;
+  font-size: 15px;
+  background: var(--school-bg);
+  color: var(--school-text);
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+.otp-form .form-group input:hover {
+  border-color: var(--school-primary);
+  background: var(--hover-bg);
+}
+
+.otp-form .form-group input:focus {
+  outline: none;
+  border-color: var(--school-primary);
+  box-shadow: 0 0 0 3px rgba(123, 163, 212, 0.25);
+  background: var(--hover-bg);
+}
+
+.otp-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.otp-form-actions .btn-save,
+.otp-form-actions .btn-cancel {
+  padding: 8px 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .settings-page {
+    padding: 24px;
+  }
+
+  .settings-header h1 {
+    font-size: 24px;
+  }
+
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .profile-avatar {
+    width: 70px;
+    height: 70px;
+    font-size: 24px;
+  }
+
+  .profile-header-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .edit-button,
+  .change-password-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn-save,
+  .btn-cancel,
+  .change-password-link {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .edit-form,
+  .profile-card {
+    padding: 20px;
+  }
+}
+

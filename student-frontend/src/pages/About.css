@@ -1,0 +1,42 @@
+.about-page {
+  padding: var(--page-padding);
+  background: var(--page-bg);
+  min-height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.about-page h1 {
+  font-size: var(--page-title-size);
+  font-weight: 700;
+  color: var(--school-primary);
+  margin: 0 0 1rem;
+}
+
+.about-card {
+  background: var(--school-bg-card);
+  color: var(--school-text);
+  border-radius: var(--card-radius);
+  padding: 2rem;
+  box-shadow: var(--school-shadow);
+  border: var(--section-border-deep);
+  margin-top: 1.5rem;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-card:hover {
+  border-color: var(--hover-border);
+  background: var(--hover-bg-card);
+  box-shadow: var(--school-shadow-hover);
+}
+
+.about-card p {
+  color: var(--school-text);
+  line-height: 1.7;
+  margin: 0 0 1rem;
+  font-size: 1rem;
+}
+
+.about-card p:last-child {
+  margin-bottom: 0;
+}

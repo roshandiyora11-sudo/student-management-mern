@@ -1,0 +1,276 @@
+.manage-marks { margin: 0; }
+.manage-marks-card,
+.search-marks-card {
+  background: var(--school-bg-card);
+  color: var(--school-text);
+  border-radius: var(--card-radius);
+  padding: 28px;
+  box-shadow: var(--school-shadow);
+  border: var(--section-border-deep);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.manage-marks-card:hover,
+.search-marks-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--school-shadow-hover);
+  border-color: var(--hover-border);
+  background: var(--hover-bg-card);
+}
+.manage-marks-card h2 { margin: 0 0 8px 0; font-size: 22px; color: var(--school-text); }
+.manage-marks-desc { color: var(--school-text-muted); font-size: 14px; margin: 0 0 24px 0; }
+.manage-marks .form-group { margin-bottom: 18px; }
+.manage-marks .form-group label { display: block; font-weight: 600; color: var(--school-text); margin-bottom: 6px; font-size: 14px; }
+.manage-marks select,
+.manage-marks input[type="text"],
+.manage-marks input[type="number"] {
+  width: 100%; max-width: 320px; padding: 10px 12px;
+  border: 1px solid var(--school-border); border-radius: 8px; font-size: 14px;
+  background: var(--school-bg); color: var(--school-text);
+}
+.manage-marks select:focus, .manage-marks input:focus {
+  outline: none; border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+.manage-marks-hint, .manage-marks-loading, .manage-marks-no-subjects { color: #6b7280; font-size: 14px; margin: 12px 0; }
+.manage-marks-student-info {
+  font-size: 14px; color: var(--school-text); margin: 0 0 16px 0;
+  padding: 10px 12px; background: var(--section-bg); border-radius: 8px;
+  border: 1px solid var(--school-border);
+}
+.manage-marks-load-exam { margin-bottom: 16px; }
+.manage-marks-load-exam select { max-width: 320px; }
+.form-row { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 20px; }
+.form-row .form-group { flex: 1; min-width: 160px; }
+.manage-marks-exam-other {
+  margin-top: 8px;
+  display: block;
+  max-width: 240px;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.manage-marks-exam-other:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+.subjects-marks-list {
+  margin-bottom: 20px;
+  border: 1px solid var(--table-border);
+  border-radius: 8px;
+  overflow: hidden;
+  display: table;
+  width: 100%;
+  min-width: 320px;
+}
+.subjects-marks-header {
+  display: table-row;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--school-text);
+}
+.subjects-marks-header span {
+  display: table-cell;
+  padding: 14px 16px;
+  background: var(--table-header-bg);
+  border-bottom: 2px solid var(--table-border);
+  vertical-align: middle;
+}
+.subjects-marks-header span:first-child { width: 60%; }
+.subjects-marks-header span:last-child {
+  width: 40%;
+  max-width: 180px;
+  text-align: right;
+  padding-right: 20px;
+}
+.marks-max-hint {
+  font-weight: 500;
+  color: #6b7280;
+  font-size: 12px;
+}
+.subject-marks-row {
+  display: table-row;
+  border-top: 1px solid var(--table-border);
+  transition: background 0.2s ease;
+}
+.subject-marks-row .subject-name,
+.subject-marks-row .subject-marks-input-wrap {
+  display: table-cell;
+  padding: 12px 16px;
+  vertical-align: middle;
+  border-top: 1px solid var(--table-border);
+  background: var(--table-row-bg);
+  transition: background 0.2s ease;
+}
+.subject-marks-row:nth-child(even) .subject-name,
+.subject-marks-row:nth-child(even) .subject-marks-input-wrap {
+  background: var(--table-row-alt);
+}
+.subject-marks-row .subject-name {
+  margin: 0;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--school-text);
+  width: 60%;
+}
+.subject-marks-row .subject-marks-input-wrap {
+  width: 40%;
+  max-width: 200px;
+  text-align: right;
+}
+.marks-input-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 12px 2px 10px;
+  background: var(--school-bg);
+  border: 1px solid var(--school-border);
+  border-radius: 8px;
+  min-height: 40px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.marks-input-box:focus-within {
+  border-color: var(--school-primary);
+  box-shadow: 0 0 0 2px rgba(123, 163, 212, 0.25);
+}
+.subject-marks-row input {
+  width: 48px;
+  min-width: 48px;
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  text-align: right;
+  color: var(--school-text);
+}
+.subject-marks-row input::placeholder {
+  color: var(--school-text-light);
+}
+.subject-marks-row input:focus {
+  outline: none;
+}
+.subject-marks-row input::-webkit-outer-spin-button,
+.subject-marks-row input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.subject-marks-row input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.marks-input-suffix {
+  font-size: 13px;
+  color: var(--school-text-muted);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.subject-marks-row:hover .subject-name,
+.subject-marks-row:hover .subject-marks-input-wrap {
+  background: var(--table-row-hover);
+}
+.manage-marks-error { color: #dc2626; font-size: 14px; margin: 0 0 12px 0; }
+.manage-marks-success { color: #059669; font-size: 14px; margin: 0 0 12px 0; }
+.submit-marks-btn {
+  padding: 10px 24px; background: #2563eb; color: #fff; border: none; border-radius: 8px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.submit-marks-btn:hover:not(:disabled) { background: #1d4ed8; }
+.submit-marks-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+/* Search / View marks box */
+.search-marks-card { margin-top: 32px; }
+.search-marks-filters {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.search-marks-filters .search-marks-name {
+  flex: 1 1 260px;
+}
+.search-marks-filters .form-group { margin-bottom: 0; }
+.search-marks-filters select { min-width: 160px; }
+.search-marks-result { margin-top: 16px; }
+.search-marks-table-wrap { margin-top: 12px; }
+.search-exam-block {
+  margin-bottom: 24px;
+  border: 1px solid var(--table-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.search-exam-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--table-header-bg);
+  border-bottom: 1px solid var(--table-border);
+}
+.search-exam-title {
+  margin: 0;
+  font-size: 15px;
+  color: var(--school-text);
+}
+.search-exam-actions {
+  display: flex;
+  gap: 8px;
+}
+.btn-edit-exam,
+.btn-delete-exam {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+}
+.btn-edit-exam {
+  background: #2563eb;
+  color: #fff;
+}
+.btn-edit-exam:hover {
+  background: #1d4ed8;
+}
+.btn-delete-exam {
+  background: #dc2626;
+  color: #fff;
+}
+.btn-delete-exam:hover:not(:disabled) {
+  background: #b91c1c;
+}
+.btn-delete-exam:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+.search-marks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.search-marks-table th,
+.search-marks-table td {
+  border-bottom: 1px solid var(--table-border);
+  padding: 10px 16px;
+  text-align: left;
+  transition: background 0.2s ease;
+}
+.search-marks-table th {
+  background: var(--table-header-bg);
+  font-weight: 600;
+  color: var(--school-text);
+}
+.search-marks-table td {
+  background: var(--table-row-bg);
+  color: var(--school-text);
+}
+.search-marks-table tbody tr:nth-child(even) td {
+  background: var(--table-row-alt);
+}
+.search-marks-table tbody tr:last-child td { border-bottom: none; }
+.search-marks-table tbody tr:hover td {
+  background: var(--table-row-hover);
+}

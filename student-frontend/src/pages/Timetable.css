@@ -1,0 +1,173 @@
+.timetable-page {
+  padding: 24px;
+  color: var(--school-text);
+}
+
+.timetable-card {
+  background: var(--school-bg-card);
+  border: 1px solid var(--school-border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--school-shadow);
+}
+
+.timetable-card h1 {
+  margin: 0 0 6px 0;
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.timetable-subtitle {
+  margin: 0 0 14px 0;
+  color: var(--school-text-muted);
+}
+
+.timetable-alert {
+  margin: 8px 0 12px 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  border: 1px solid var(--school-border);
+}
+
+.timetable-alert.success {
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.35);
+  color: #16a34a;
+}
+
+.timetable-alert.error {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #dc2626;
+}
+
+.timetable-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.timetable-field {
+  display: grid;
+  gap: 4px;
+}
+
+.timetable-field label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--school-text-muted);
+}
+
+.timetable-field select {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--school-border);
+  background: var(--school-bg);
+  color: var(--school-text);
+}
+
+.timetable-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: flex-end;
+}
+
+.timetable-btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: var(--school-primary);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.timetable-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.timetable-placeholder {
+  border: 1px dashed var(--school-border);
+  border-radius: 12px;
+  padding: 16px;
+  color: var(--school-text-muted);
+}
+
+.timetable-grid-wrap {
+  margin-top: 8px;
+}
+
+.timetable-note {
+  font-size: 12px;
+  color: var(--school-text-muted);
+  margin-bottom: 6px;
+}
+
+.timetable-grid {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.timetable-grid th,
+.timetable-grid td {
+  border: 1px solid var(--school-border);
+  padding: 8px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.timetable-grid th {
+  background: var(--table-header-bg);
+  color: var(--school-text);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  font-size: 12px;
+}
+
+.timetable-day {
+  font-weight: 700;
+  text-align: left;
+  padding-left: 10px;
+}
+
+.timetable-cell-select {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--school-border);
+  background: var(--school-bg);
+  color: var(--school-text);
+  font-size: 12px;
+}
+
+.timetable-cell-text {
+  font-size: 13px;
+}
+
+.timetable-cell-text-own {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(102, 126, 234, 0.18);
+  color: var(--school-text);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .timetable-filters {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .timetable-actions {
+    margin-left: 0;
+  }
+}
+

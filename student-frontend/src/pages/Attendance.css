@@ -1,0 +1,95 @@
+.attendance-page {
+  min-height: 100vh;
+  background: var(--page-bg);
+  padding: var(--page-padding);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.attendance-page h1 {
+  text-align: center;
+  color: var(--school-primary);
+  margin-bottom: 50px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.attendance-page h1:hover {
+  color: var(--school-primary-dark);
+}
+
+.teacher-view,
+.student-view {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.teacher-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.attendance-section {
+  background: var(--school-bg-card);
+  color: var(--school-text);
+  border-radius: var(--card-radius);
+  box-shadow: var(--school-shadow);
+  overflow: hidden;
+  border: var(--section-border-deep);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.attendance-section:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--school-shadow-hover);
+  border-color: var(--hover-border);
+  background: var(--hover-bg-card);
+}
+
+.attendance-section h2 {
+  background: linear-gradient(135deg, var(--school-primary) 0%, var(--school-primary-light) 100%);
+  color: white;
+  padding: 15px 27px; /*25 30*/
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+  border-radius: 10px;
+}
+
+.attendance-section:hover h2 {
+  filter: brightness(1.05);
+}
+
+.attendance-section > div:not(h2) {
+  padding: 30px;
+}
+
+@media (max-width: 768px) {
+  .attendance-page {
+    padding: 15px 10px;
+  }
+
+  .attendance-page h1 {
+    font-size: 26px;
+    margin-bottom: 30px;
+  }
+
+  .teacher-sections {
+    gap: 20px;
+  }
+
+  .attendance-section h2 {
+    padding: 18px 20px;
+    font-size: 18px;
+  }
+
+  .attendance-section > div:not(h2) {
+    padding: 15px;
+  }
+}
+
+

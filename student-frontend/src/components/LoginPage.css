@@ -1,0 +1,471 @@
+/* School & College Login */
+.login-page-pro {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(90deg, var(--school-dark-panel) 50%, var(--school-bg) 50%);
+  align-items: center;
+  justify-content: center;
+}
+
+.login-left-msg {
+  flex: 1;
+  background: var(--school-dark-panel);
+  color: #fff;
+  border-radius: 24px 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  min-width: 340px;
+  max-width: 420px;
+  min-height: 420px;
+  box-sizing: border-box;
+}
+.login-left-msg h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+.login-left-msg p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.login-form-card-pro {
+  flex: 1;
+  background: var(--school-bg-card);
+  border-radius: 0 24px 24px 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  padding: 2.5rem 2.5rem 2rem 2.5rem;
+  max-width: 420px;
+  min-width: 340px;
+  margin: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.login-form-card-pro h2 {
+  margin-bottom: 0.5rem;
+  color: var(--school-text);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.login-form-card-pro .subtitle {
+  color: var(--school-text-muted);
+  margin-bottom: 1.2rem;
+  font-size: 1.05rem;
+}
+.role-toggle-pro {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+.role-toggle-pro button {
+  background: rgba(123, 163, 212, 0.15);
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--school-primary);
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.role-toggle-pro button:hover:not(.active) {
+  background: rgba(123, 163, 212, 0.25);
+  transform: scale(1.02);
+}
+.role-toggle-pro button.active {
+  background: var(--school-primary);
+  color: #fff;
+}
+.login-form-card-pro form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.login-form-card-pro label {
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+  color: var(--school-text);
+}
+.login-form-card-pro input[type="email"],
+.login-form-card-pro input[type="password"] {
+  margin-bottom: 1.1rem;
+  padding: 0.7rem 1rem;
+  border: 1.5px solid var(--school-border);
+  background: var(--school-bg);
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s;
+}
+.login-form-card-pro input:focus {
+  border: 1.5px solid var(--school-primary);
+}
+.login-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.1rem;
+}
+.remember-me {
+  font-size: 0.97rem;
+  color: var(--school-text-muted);
+}
+.forgot-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--school-primary);
+  font-size: 0.97rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s, text-decoration 0.2s;
+}
+.forgot-link:hover {
+  color: var(--school-primary-light);
+  text-decoration: underline;
+}
+.login-btn-pro {
+  background: var(--school-primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background 0.2s;
+}
+.login-btn-pro:hover {
+  background: var(--school-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(123, 163, 212, 0.4);
+}
+.error-msg {
+  color: #e53e3e;
+  margin-bottom: 0.7rem;
+  text-align: center;
+  font-size: 1rem;
+}
+
+/* Forgot password dialog (login screen) */
+.forgot-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.forgot-dialog {
+  background: var(--school-bg-card);
+  border-radius: 16px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--school-border);
+  overflow: hidden;
+  animation: slideUp 0.25s ease;
+}
+
+.forgot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--school-border);
+}
+
+.forgot-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--school-text);
+}
+
+.forgot-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  color: var(--school-text-muted);
+  border-radius: 999px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.forgot-close:hover {
+  background: var(--school-border);
+  color: var(--school-text);
+}
+
+.forgot-desc {
+  padding: 12px 20px 0;
+  margin: 0;
+  font-size: 14px;
+  color: var(--school-text-muted);
+}
+
+.forgot-alert {
+  margin: 12px 20px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.forgot-alert-success {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #10b981;
+}
+
+.forgot-alert-error {
+  background: #fef2f2;
+  color: #7f1d1d;
+  border: 1px solid #ef4444;
+}
+
+.forgot-form {
+  padding: 12px 20px 20px;
+}
+
+.forgot-form .form-group {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.forgot-form .form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--school-text);
+}
+
+.forgot-form .form-group input {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--school-border);
+  background: var(--school-bg);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.forgot-form .form-group input:focus {
+  border-color: var(--school-primary);
+  box-shadow: 0 0 0 3px rgba(123, 163, 212, 0.25);
+}
+
+.forgot-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--school-border);
+}
+
+.forgot-actions .btn-cancel,
+.forgot-actions .btn-save {
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.forgot-actions .btn-cancel {
+  background: var(--school-border);
+  color: var(--school-text);
+}
+
+.forgot-actions .btn-cancel:hover {
+  background: var(--school-border-deep);
+}
+
+.forgot-actions .btn-save {
+  background: var(--school-primary);
+  color: var(--school-bg);
+  box-shadow: 0 8px 18px rgba(123, 163, 212, 0.35);
+}
+
+.forgot-actions .btn-save:hover {
+  background: var(--school-primary-dark);
+}
+
+.forgot-actions .btn-save:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.signup-row {
+  margin-top: 1.2rem;
+  text-align: center;
+  color: var(--school-text-muted);
+  font-size: 1rem;
+}
+.signup-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--school-primary);
+  text-decoration: none;
+  margin-left: 0.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s, text-decoration 0.2s;
+}
+.signup-link:hover {
+  color: var(--school-primary-light);
+  text-decoration: underline;
+}
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(90deg, #f5f7fa 50%, #fff 50%);
+  align-items: center;
+  justify-content: center;
+}
+
+.login-illustration {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+}
+.login-illustration img {
+  max-width: 90%;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.login-form-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(80, 80, 180, 0.10);
+  padding: 2.5rem 2.5rem 2rem 2.5rem;
+  max-width: 400px;
+  margin: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.role-toggle {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.role-toggle button {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #4f8cff;
+  padding: 0.5rem 1.5rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.role-toggle button.active {
+  background: #4f8cff;
+  color: #fff;
+}
+
+.login-form-card h2 {
+  margin-bottom: 1.5rem;
+  color: #4f8cff;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.login-form-card form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.login-form-card label {
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+  color: #333;
+}
+.login-form-card input {
+  margin-bottom: 1.1rem;
+  padding: 0.7rem 1rem;
+  border: 1.5px solid #e0e7ef;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s;
+}
+.login-form-card input:focus {
+  border: 1.5px solid #4f8cff;
+}
+.forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1.1rem;
+}
+.login-form-card .forgot-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #4f8cff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s, text-decoration 0.2s;
+}
+.login-form-card .forgot-link:hover {
+  color: #60a5fa;
+  text-decoration: underline;
+}
+.login-btn {
+  background: #4f8cff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background 0.2s;
+}
+.login-btn:hover {
+  background: #2563eb;
+}
+.error-msg {
+  color: #e53e3e;
+  margin-bottom: 0.7rem;
+  text-align: center;
+  font-size: 1rem;
+}

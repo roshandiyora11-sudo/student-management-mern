@@ -1,0 +1,91 @@
+.add-subject { margin: 0; }
+.add-subject-card {
+  background: var(--school-bg-card);
+  border-radius: var(--card-radius);
+  padding: 28px;
+  box-shadow: var(--school-shadow);
+  border: 1px solid var(--school-border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.add-subject-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--school-shadow-hover);
+  border-color: var(--hover-border);
+  background: var(--hover-bg-card);
+}
+.add-subject-card h2 { margin: 0 0 8px 0; font-size: 22px; color: var(--school-text); }
+.add-subject-desc { color: var(--school-text-muted); font-size: 14px; margin: 0 0 24px 0; }
+.add-subject .form-group { margin-bottom: 16px; }
+.add-subject .form-group label {
+  display: block;
+  font-weight: 600;
+  color: #6b7280;
+  margin-bottom: 6px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.add-subject select,
+.add-subject input[type="text"] {
+  padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;
+  min-width: 160px;
+}
+.add-subject select:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+.add-subject input[type="text"]:focus {
+  outline: none; border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+.add-subject-filters { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; align-items: flex-end; }
+.add-subject-exam-other {
+  margin-top: 8px;
+  display: block;
+  max-width: 240px;
+}
+.subject-rows-header {
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 12px;
+  color: #f9fafb;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid #1f2937;
+  background: linear-gradient(90deg, #020617, #1f2937);
+  border-radius: 8px 8px 0 0;
+}
+.subject-row {
+  display: grid; grid-template-columns: 1fr 44px; gap: 12px; align-items: center;
+  margin-bottom: 12px;
+}
+.subject-row input[type="text"] {
+  padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;
+}
+.action-col { text-align: center; }
+.remove-row-btn {
+  padding: 8px; border: 1px solid #e5e7eb; background: #fff; border-radius: 8px;
+  color: #6b7280; cursor: pointer;
+}
+.remove-row-btn:hover { background: #fef2f2; color: #dc2626; }
+.add-row-btn {
+  padding: 10px 16px; margin-bottom: 20px;
+  border: 1px dashed var(--school-border); background: var(--section-bg); border-radius: 8px;
+  font-size: 14px; color: var(--school-text-muted); cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.add-row-btn:hover { background: var(--hover-bg-card); color: var(--school-primary); border-color: var(--hover-border); }
+.add-subject-error { color: #dc2626; font-size: 14px; margin: 0 0 12px 0; }
+.add-subject-success { color: #059669; font-size: 14px; margin: 0 0 12px 0; }
+.submit-subject-btn {
+  padding: 10px 24px; background: #2563eb; color: #fff; border: none; border-radius: 8px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.submit-subject-btn:hover:not(:disabled) { background: #1d4ed8; }
+.submit-subject-btn:disabled { opacity: 0.7; cursor: not-allowed; }

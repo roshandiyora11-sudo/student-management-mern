@@ -1,0 +1,107 @@
+.sidebar-pro {
+  width: 240px;
+  background: var(--school-bg-sidebar);
+  color: #fff;
+  min-height: 100vh;
+  padding: 0;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  box-shadow: 2px 0 16px rgba(30, 58, 95, 0.15);
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.sidebar-header {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 1.25rem 1rem;
+  width: 100%;
+  color: var(--school-accent);
+  background: rgba(0, 0, 0, 0.1);
+  text-align: center;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.3);
+  transition: background 0.2s ease;
+}
+
+.sidebar-header:hover {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0.5rem 0;
+  margin: 0;
+  width: 100%;
+}
+
+.sidebar-menu li {
+  margin-bottom: 0.25rem;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.sidebar-menu a,
+.sidebar-menu button {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 0.98rem;
+  font-weight: 500;
+  padding: 0.75rem 1.25rem;
+  margin: 0 0.5rem;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+  width: calc(100% - 1rem);
+  background: none;
+  border: none;
+  cursor: pointer;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu button:hover {
+  background: rgba(201, 162, 39, 0.2);
+  color: var(--school-accent);
+  transform: translateX(4px);
+}
+
+.sidebar-menu .active a {
+  background: var(--school-accent);
+  color: var(--school-primary);
+  font-weight: 600;
+}
+
+.sidebar-logout {
+  color: #fca5a5;
+  font-weight: 600;
+  margin-top: auto;
+  background: none;
+  border: none;
+  padding: 0.75rem 1.25rem;
+  margin: 0.5rem;
+  border-radius: 8px;
+  width: calc(100% - 1rem);
+  text-align: left;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sidebar-logout:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fef2f2;
+  transform: translateX(4px);
+}

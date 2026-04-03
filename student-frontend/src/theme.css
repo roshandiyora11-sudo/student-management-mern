@@ -1,0 +1,70 @@
+/* ============================================
+   SCHOOL & COLLEGE - Unified Theme (Dark Mode)
+   ============================================ */
+:root {
+  /* Primary - Academic Navy */
+  --school-primary: #7ba3d4;
+  --school-primary-dark: #5a8bc4;
+  --school-primary-light: #9bbee4;
+  
+  /* Accent - Achievement Gold */
+  --school-accent: #d4b03d;
+  --school-accent-light: #e0c25a;
+  --school-accent-dark: #b8962e;
+  
+  /* Backgrounds - Dark */
+  --school-bg: #0f172a;
+  --school-bg-card: #1e293b;
+  --school-bg-sidebar: #0f172a;
+  --school-dark-panel: #0c1222;
+  /* Page background - dark gradient */
+  --page-bg: linear-gradient(180deg, #0f172a 0%, #1e293b 40%, #0f172a 100%);
+  
+  /* Text - Light for dark bg */
+  --school-text: #f1f5f9;
+  --school-text-muted: #94a3b8;
+  --school-text-light: #64748b;
+  
+  /* Dark theme hover */
+  --hover-bg: rgba(123, 163, 212, 0.12);
+  --hover-bg-card: #273548;
+  --hover-border: var(--school-accent);
+  --hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  
+  /* Borders & Shadows */
+  --school-border: #334155;
+  --school-border-light: #475569;
+  --school-border-deep: #475569;
+  --school-divider: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.3), transparent);
+  --section-accent-border: 3px solid var(--school-primary);
+  --school-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+  --school-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.5);
+  
+  /* Status Colors */
+  --school-success: #34d399;
+  --school-error: #f87171;
+  --school-warning: #fbbf24;
+  --school-info: #38bdf8;
+  
+  /* Section separation */
+  --section-bg: rgba(51, 65, 85, 0.4);
+  --section-border-deep: 2px solid rgba(123, 163, 212, 0.3);
+  --section-accent-strip: 4px solid var(--school-accent);
+  
+  /* Card icon background */
+  --icon-bg: rgba(123, 163, 212, 0.15);
+  --icon-bg-hover: rgba(212, 176, 61, 0.25);
+  
+  /* Table - dark theme */
+  --table-header-bg: rgba(51, 65, 85, 0.6);
+  --table-row-bg: var(--school-bg-card);
+  --table-row-alt: rgba(51, 65, 85, 0.3);
+  --table-row-hover: var(--hover-bg-card);
+  --table-border: var(--school-border);
+  
+  /* Shared */
+  --page-padding: 2rem 2.5rem;
+  --card-radius: 12px;
+  --section-radius: 16px;
+  --page-title-size: 1.75rem;
+}

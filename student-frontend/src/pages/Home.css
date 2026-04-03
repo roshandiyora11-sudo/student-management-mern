@@ -1,0 +1,549 @@
+.home {
+  padding: 0;
+  background: var(--page-bg);
+  min-height: 100vh;
+  color: var(--school-text);
+  overflow-x: hidden;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, var(--school-primary) 0%, var(--school-primary-light) 50%, var(--school-primary-dark) 100%);
+  padding: 80px 56px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  top: -100px;
+  right: -100px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  bottom: -50px;
+  left: -50px;
+  animation: float-reverse 8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes float-reverse {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(20px); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+}
+
+.hero-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 8px 14px;
+  width: fit-content;
+  margin-bottom: 16px;
+  backdrop-filter: blur(8px);
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.hero-badge:hover {
+  background: rgba(201, 162, 39, 0.3);
+  border-color: var(--school-accent);
+  color: var(--school-accent);
+  transform: scale(1.05);
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.badge-text {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.hero-title {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 16px 0 20px;
+  word-spacing: 100vw;
+  color: #fff;
+  transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.hero-title:hover {
+  color: var(--school-accent);
+  text-shadow: 0 2px 20px rgba(201, 162, 39, 0.4);
+  transform: scale(1.02);
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 32px;
+  max-width: 500px;
+  transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.hero-subtitle:hover {
+  color: var(--school-accent);
+  text-shadow: 0 1px 12px rgba(201, 162, 39, 0.3);
+  transform: translateX(4px);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 14px 24px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.btn:hover::before {
+  transform: translateX(100%);
+}
+
+.btn-primary {
+  background: var(--school-accent);
+  color: var(--school-primary);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.hero-cards {
+  display: grid;
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.quick-card,
+.info-card {
+  background: var(--school-bg-card);
+  color: var(--school-text);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--school-shadow);
+  border: 1px solid var(--school-border);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.quick-card:hover,
+.info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--school-shadow-hover);
+  border-color: var(--hover-border);
+  background: var(--hover-bg-card);
+}
+
+.card-header {
+  margin-bottom: 16px;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--school-text);
+}
+
+.quick-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quick-link {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--school-primary);
+  font-weight: 600;
+  background: var(--hover-bg);
+  transition: all 0.3s ease;
+  border-left: 3px solid var(--school-accent);
+}
+
+.quick-link:hover {
+  background: var(--icon-bg-hover);
+  padding-left: 16px;
+  color: var(--school-accent);
+}
+
+.info-header {
+  font-weight: 700;
+  color: var(--school-primary);
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.info-text {
+  margin: 0 0 12px;
+  color: var(--school-text-muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.feature-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: linear-gradient(135deg, var(--school-primary), var(--school-accent));
+  color: white;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Features Section */
+.features-section {
+  padding: 80px 56px;
+  background: var(--school-bg);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-header h2 {
+  font-size: 42px;
+  font-weight: 800;
+  margin: 0 0 8px;
+  color: var(--school-text);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.section-header h2:hover {
+  color: var(--school-primary);
+  transform: scale(1.03);
+}
+
+.section-header p {
+  font-size: 18px;
+  color: var(--school-text-muted);
+  margin: 0;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.section-header p:hover {
+  color: var(--school-primary);
+  transform: translateY(-2px);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-bottom: 0;
+}
+
+.feature-card {
+  background: var(--school-bg-card);
+  padding: 32px 24px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--school-shadow-hover);
+  border-color: var(--school-accent);
+}
+
+.feature-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.feature-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: var(--school-text);
+}
+
+.feature-card p {
+  font-size: 15px;
+  color: var(--school-text-muted);
+  line-height: 1.6;
+  margin: 0 0 16px;
+  flex-grow: 1;
+}
+
+.feature-link {
+  display: inline-block;
+  color: var(--school-primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.feature-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--school-accent);
+  transition: width 0.3s ease;
+}
+
+.feature-link:hover::after {
+  width: 100%;
+}
+
+.feature-card.highlight {
+  background: linear-gradient(135deg, var(--school-primary) 0%, var(--school-primary-light) 100%);
+  border-color: transparent;
+  color: white;
+  box-shadow: var(--school-shadow-hover);
+}
+
+.feature-card.highlight h3,
+.feature-card.highlight p {
+  color: white;
+}
+
+.feature-card.highlight .feature-link {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.feature-card.highlight .feature-link::after {
+  background: white;
+}
+
+/* Stats Section */
+.stats-section {
+  padding: 80px 56px;
+  background: linear-gradient(135deg, rgba(30, 58, 95, 0.05), rgba(201, 162, 39, 0.05));
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+.stat-box {
+  background: var(--school-bg-card);
+  padding: 40px 24px;
+  border-radius: 16px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+  transition: all 0.3s ease;
+}
+
+.stat-box:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--school-shadow-hover);
+  border-color: var(--school-accent);
+}
+
+.stat-number {
+  font-size: 48px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--school-primary), var(--school-accent));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 12px;
+}
+
+.stat-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--school-text-muted);
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 60px 40px;
+    gap: 40px;
+  }
+
+  .hero::before,
+  .hero::after {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: 42px;
+  }
+
+  .features-section,
+  .stats-section {
+    padding: 60px 40px;
+  }
+
+  .section-header h2 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 48px 24px;
+    gap: 32px;
+  }
+
+  .hero-title {
+    font-size: 32px;
+    word-spacing: normal;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .features-section,
+  .stats-section {
+    padding: 48px 24px;
+  }
+
+  .section-header h2 {
+    font-size: 28px;
+  }
+
+  .feature-card {
+    padding: 24px 16px;
+  }
+
+  .stats-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 32px 16px;
+    gap: 24px;
+  }
+
+  .hero-title {
+    font-size: 24px;
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+  }
+
+  .features-section,
+  .stats-section {
+    padding: 32px 16px;
+  }
+
+  .section-header h2 {
+    font-size: 24px;
+  }
+
+  .stats-section {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card {
+    padding: 20px 12px;
+  }
+}
